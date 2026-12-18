@@ -11,7 +11,7 @@ function addMessage(text, type) {
   message.style.margin = "12px 0";
   message.style.borderRadius = "14px";
   message.style.background =
-    type === "user" ? "#536dfe" : "#293548";
+    type === "user" ? "var(--accent-color)" : "#293548";
   message.style.maxWidth = "85%";
   message.style.marginLeft =
     type === "user" ? "auto" : "0";
