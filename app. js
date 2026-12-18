@@ -1,0 +1,35 @@
+
+const chat = document.getElementById("chat");
+const input = document.getElementById("message");
+const send = document.getElementById("send");
+
+function addMessage(text, type) {
+  const message = document.createElement("div");
+
+  message.textContent = text;
+  message.style.padding = "14px";
+  message.style.margin = "12px 0";
+  message.style.borderRadius = "14px";
+  message.style.background =
+    type === "user" ? "#536dfe" : "#293548";
+  message.style.maxWidth = "85%";
+  message.style.marginLeft =
+    type === "user" ? "auto" : "0";
+
+  chat.appendChild(message);
+}
+
+send.addEventListener("click", () => {
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  document.querySelector(".welcome")?.remove();
+
+  addMessage(text, "user");
+  input.value = "";
+});
+
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") send.click();
+});
