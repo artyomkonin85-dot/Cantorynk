@@ -33,3 +33,64 @@ send.addEventListener("click", () => {
 input.addEventListener("keydown", (event) => {
   if (event.key === "Enter") send.click();
 });
+
+// Окно настроек
+const menuButton = document.getElementById("menu");
+const settingsWindow = document.getElementById("settings");
+const closeSettings = document.getElementById("close-settings");
+
+// Открытие настроек
+menuButton.addEventListener("click", () => {
+  settingsWindow.hidden = false;
+});
+
+// Закрытие настроек
+closeSettings.addEventListener("click", () => {
+  settingsWindow.hidden = true;
+});
+
+// Закрытие при нажатии на затемнённую область
+settingsWindow.addEventListener("click", (event) => {
+  if (event.target === settingsWindow) {
+    settingsWindow.hidden = true;
+  }
+});
+
+// Переключение темы
+document.querySelectorAll("[data-theme]").forEach(button => {
+  button.addEventListener("click", () => {
+    const theme = button.dataset.theme;
+
+    document.body.dataset.theme = theme;
+    localStorage.setItem("cantorynk-theme", theme);
+  });
+});
+
+// Изменение цвета интерфейса
+document.querySelectorAll("[data-color]").forEach(button => {
+  button.addEventListener("click", () => {
+    const color = button.dataset.color;
+
+    document.documentElement.style.setProperty(
+      "--accent-color",
+      color
+    );
+
+    localStorage.setItem("cantorynk-color", color);
+  });
+});
+
+// Восстановление сохранённых настроек
+const savedTheme = localStorage.getItem("cantorynk-theme");
+const savedColor = localStorage.getItem("cantorynk-color");
+
+if (savedTheme) {
+  document.body.dataset.theme = savedTheme;
+}
+
+if (savedColor) {
+  document.documentElement.style.setProperty(
+    "--accent-color",
+    savedColor
+  );
+}
