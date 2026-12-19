@@ -104,15 +104,32 @@
         <button data-color="#ffffff">Белый</button>
       </div>
     </div>
+
 <div id="profile-page" hidden>
 
   <button id="back-profile">← Назад</button>
 
-  <h3>Профиль</h3>
+  <h3>Мой профиль</h3>
 
   <div class="profile-avatar">
-    👤
+    <img
+      id="profile-avatar-image"
+      hidden
+      alt="Аватар пользователя"
+    >
+    <span id="profile-avatar-placeholder">👤</span>
   </div>
+
+  <button id="avatar-select">
+    Изменить аватар
+  </button>
+
+  <input
+    id="avatar-file"
+    type="file"
+    accept="image/png,image/jpeg,image/webp,image/gif"
+    hidden
+  >
 
   <h2 id="profile-name">Пользователь</h2>
 
@@ -121,10 +138,14 @@
   <div class="profile-info">
     <p>Тип аккаунта</p>
     <p id="profile-type">Гость</p>
-    <button id="logout-button">
-  Выйти из аккаунта
-    </button>
   </div>
+
+  <button id="logout-button">
+    Выйти из аккаунта
+  </button>
+
+</div>
+
 
 </div>
   </section>
