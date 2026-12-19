@@ -61,6 +61,9 @@ input.addEventListener("keydown", (event) => {
 const menuButton = document.getElementById("menu");
 const settingsWindow = document.getElementById("settings");
 const closeSettings = document.getElementById("close-settings");
+console.log("Кнопка закрытия:", closeSettings);         
+console.log("Окно настроек:", settingsWindow);
+console.log("Кнопка меню:", menuButton);
 
 // Страницы настроек
 const settingsMain = document.getElementById("settings-main");
@@ -87,11 +90,10 @@ menuButton.addEventListener("click", () => {
   settingsWindow.hidden = false;
 });
 
-// Закрытие настроек
+// Проверка кнопки закрытия
 closeSettings.addEventListener("click", () => {
+  alert("Кнопка нажата!");
   settingsWindow.hidden = true;
-  settingsMain.hidden = false;
-  appearancePage.hidden = true;
 });
 
 // Закрытие при нажатии на затемнённую область
