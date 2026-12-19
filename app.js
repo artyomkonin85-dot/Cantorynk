@@ -88,12 +88,11 @@ menuButton.addEventListener("click", () => {
 });
 
 // Закрытие настроек
-if (appearanceButton && settingsMain && appearancePage) {
-  appearanceButton.addEventListener("click", () => {
-    settingsMain.hidden = true;
-    appearancePage.hidden = false;
-  });
-}
+closeSettings.addEventListener("click", () => {
+  settingsWindow.hidden = true;
+  settingsMain.hidden = false;
+  appearancePage.hidden = true;
+});
 
 // Закрытие при нажатии на затемнённую область
 settingsWindow.addEventListener("click", (event) => {
