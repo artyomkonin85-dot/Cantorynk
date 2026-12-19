@@ -73,6 +73,7 @@ if (appearanceButton && settingsMain && appearancePage) {
     settingsMain.hidden = true;
     appearancePage.hidden = false;
   });
+}
 
 // Возврат к главному меню настроек
 if (backSettings && settingsMain && appearancePage) {
