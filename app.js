@@ -276,6 +276,10 @@ const avatarPlaceholder = document.getElementById("profile-avatar-placeholder");
 console.log("Код аватара загружен");
 console.log("Кнопка:", avatarSelect);
 console.log("Выбор файла:", avatarFile);
+alert(
+  "Кнопка: " + !!avatarSelect +
+  "\nВыбор файла: " + !!avatarFile
+);
 avatarSelect.addEventListener("click", () => {
   avatarFile.click();
 });
