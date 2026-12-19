@@ -1,3 +1,10 @@
+window.onerror = function(message, source, line, column, error) {
+  alert(
+    "Ошибка JavaScript:\n" +
+    message +
+    "\nСтрока: " + line
+  );
+};
 import {
   initializeApp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
@@ -145,7 +152,16 @@ if (savedColor) {
   );
 }
 // Авторизация Cantorynk
+console.log("AUTH CHECK");
 
+console.log("authScreen:", authScreen);
+console.log("authEmail:", authEmail);
+console.log("authPassword:", authPassword);
+console.log("authError:", authError);
+console.log("emailLogin:", emailLogin);
+console.log("emailRegister:", emailRegister);
+console.log("googleLogin:", googleLogin);
+console.log("guestLogin:", guestLogin);
 const authScreen = document.getElementById("auth-screen");
 const authEmail = document.getElementById("auth-email");
 const authPassword = document.getElementById("auth-password");
@@ -212,3 +228,8 @@ guestLogin.addEventListener("click", async () => {
 onAuthStateChanged(auth, (user) => {
   authScreen.hidden = !!user;
 });
+console.log("Firebase auth:", auth);
+console.log("Кнопка входа:", document.getElementById("email-login"));
+console.log("Кнопка регистрации:", document.getElementById("email-register"));
+console.log("Кнопка Google:", document.getElementById("google-login"));
+console.log("Гостевая кнопка:", document.getElementById("guest-login"));
