@@ -142,3 +142,71 @@ if (savedColor) {
     savedColor
   );
 }
+// Авторизация Cantorynk
+
+const authScreen = document.getElementById("auth-screen");
+const authEmail = document.getElementById("auth-email");
+const authPassword = document.getElementById("auth-password");
+const authError = document.getElementById("auth-error");
+
+const emailLogin = document.getElementById("email-login");
+const emailRegister = document.getElementById("email-register");
+const googleLogin = document.getElementById("google-login");
+const guestLogin = document.getElementById("guest-login");
+
+// Вход по почте
+emailLogin.addEventListener("click", async () => {
+  authError.textContent = "";
+
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      authEmail.value.trim(),
+      authPassword.value
+    );
+  } catch (error) {
+    authError.textContent = "Ошибка входа: " + error.message;
+  }
+});
+
+// Регистрация
+emailRegister.addEventListener("click", async () => {
+  authError.textContent = "";
+
+  try {
+    await createUserWithEmailAndPassword(
+      auth,
+      authEmail.value.trim(),
+      authPassword.value
+    );
+  } catch (error) {
+    authError.textContent = "Ошибка регистрации: " + error.message;
+  }
+});
+
+// Вход через Google
+googleLogin.addEventListener("click", async () => {
+  authError.textContent = "";
+
+  try {
+    await signInWithPopup(auth, googleProvider);
+  } catch (error) {
+    authError.textContent = "Ошибка Google: " + error.message;
+  }
+});
+
+// Гостевой вход
+guestLogin.addEventListener("click", async () => {
+  authError.textContent = "";
+
+  try {
+    await signInAnonymously(auth);
+  } catch (error) {
+    authError.textContent = "Ошибка гостевого входа: " + error.message;
+  }
+});
+
+// Проверка авторизации
+onAuthStateChanged(auth, (user) => {
+  authScreen.hidden = !!user;
+});
