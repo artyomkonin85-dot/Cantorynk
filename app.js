@@ -10,6 +10,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {
   getAuth,
+  signOut,
   GoogleAuthProvider,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
