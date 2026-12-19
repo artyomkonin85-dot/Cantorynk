@@ -315,8 +315,4 @@ guestLogin.addEventListener("click", async () => {
 onAuthStateChanged(auth, (user) => {
   authScreen.hidden = !!user;
 });
-console.log("Firebase auth:", auth);
-console.log("Кнопка входа:", document.getElementById("email-login"));
-console.log("Кнопка регистрации:", document.getElementById("email-register"));
-console.log("Кнопка Google:", document.getElementById("google-login"));
-console.log("Гостевая кнопка:", document.getElementById("guest-login"));
+
