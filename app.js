@@ -68,10 +68,11 @@ const appearanceButton = document.getElementById("appearance-button");
 const backSettings = document.getElementById("back-settings");
 
 // Открытие раздела "Внешний вид"
-appearanceButton.addEventListener("click", () => {
-  settingsMain.hidden = true;
-  appearancePage.hidden = false;
-});
+if (appearanceButton && settingsMain && appearancePage) {
+  appearanceButton.addEventListener("click", () => {
+    settingsMain.hidden = true;
+    appearancePage.hidden = false;
+  });
 
 // Возврат к главному меню настроек
 if (backSettings && settingsMain && appearancePage) {
