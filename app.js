@@ -14,9 +14,9 @@ const firebaseConfig = {
   messagingSenderId: "832937661259",
   appId: "1:832937661259:web:e90e31d28a4f6c6a6b4ece"
 };
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const googleProvider = new GoogleAuthProvider();
+//const app = initializeApp(firebaseConfig);
+//const auth = getAuth(app);
+//const googleProvider = new GoogleAuthProvider();
 
 const chat = document.getElementById("chat");
 const input = document.getElementById("message");
