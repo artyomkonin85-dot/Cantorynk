@@ -232,7 +232,21 @@ googleLogin.addEventListener("click", async () => {
   }
 });
 
+// Гостевой вход
+guestLogin.addEventListener("click", async () => {
+  authError.textContent = "";
 
+  try {
+    await signInAnonymously(auth);
+  } catch (error) {
+    authError.textContent = "Ошибка гостевого входа: " + error.message;
+  }
+});
+
+// Проверка авторизации
+onAuthStateChanged(auth, (user) => {
+  authScreen.hidden = !!user;
+});
 
 
 
