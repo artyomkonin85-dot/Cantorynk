@@ -52,10 +52,12 @@ appearanceButton.addEventListener("click", () => {
 });
 
 // Возврат к главному меню настроек
-backSettings.addEventListener("click", () => {
-  appearancePage.hidden = true;
-  settingsMain.hidden = false;
-});
+if (backSettings && settingsMain && appearancePage) {
+  backSettings.addEventListener("click", () => {
+    appearancePage.hidden = true;
+    settingsMain.hidden = false;
+  });
+}
 
 // Открытие настроек
 menuButton.addEventListener("click", () => {
@@ -63,9 +65,12 @@ menuButton.addEventListener("click", () => {
 });
 
 // Закрытие настроек
-closeSettings.addEventListener("click", () => {
-  settingsWindow.hidden = true;
-});
+if (appearanceButton && settingsMain && appearancePage) {
+  appearanceButton.addEventListener("click", () => {
+    settingsMain.hidden = true;
+    appearancePage.hidden = false;
+  });
+}
 
 // Закрытие при нажатии на затемнённую область
 settingsWindow.addEventListener("click", (event) => {
