@@ -245,7 +245,11 @@ guestLogin.addEventListener("click", async () => {
 
 // Проверка авторизации
 onAuthStateChanged(auth, (user) => {
-  authScreen.hidden = !!user;
+  if (user) {
+    authScreen.hidden = true;
+  } else {
+    authScreen.hidden = false;
+  }
 });
 
 
