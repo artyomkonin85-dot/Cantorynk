@@ -105,8 +105,9 @@ input {
   padding: 0;
 }
 
-.settings-overlay[hidden] {
-  display: none;
+.settings-overlay[hidden],
+#appearance-page[hidden] {
+  display: none !important;
 }
 
 .settings-panel {
