@@ -267,6 +267,48 @@ onAuthStateChanged(auth, (user) => {
 });
 
 
+// Выбор и предпросмотр аватара
+
+const avatarSelect = document.getElementById("avatar-select");
+const avatarFile = document.getElementById("avatar-file");
+const avatarImage = document.getElementById("profile-avatar-image");
+const avatarPlaceholder = document.getElementById("profile-avatar-placeholder");
+
+avatarSelect.addEventListener("click", () => {
+  avatarFile.click();
+});
+
+avatarFile.addEventListener("change", () => {
+  const file = avatarFile.files[0];
+
+  if (!file) return;
+
+  const allowedTypes = [
+    "image/png",
+    "image/jpeg",
+    "image/webp",
+    "image/gif"
+  ];
+
+  if (!allowedTypes.includes(file.type)) {
+    alert("Поддерживаются только PNG, JPG, WEBP и GIF.");
+    avatarFile.value = "";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Размер аватара не должен превышать 5 МБ.");
+    avatarFile.value = "";
+    return;
+  }
+
+  const imageURL = URL.createObjectURL(file);
+
+  avatarImage.src = imageURL;
+  avatarImage.hidden = false;
+  avatarPlaceholder.hidden = true;
+});
+
 
 
 
