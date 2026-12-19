@@ -77,7 +77,9 @@ const settingsMain = document.getElementById("settings-main");
 const appearancePage = document.getElementById("appearance-page");
 const appearanceButton = document.getElementById("appearance-button");
 const backSettings = document.getElementById("back-settings");
-
+const profileButton = document.getElementById("profile-button");
+const profilePage = document.getElementById("profile-page");
+const backProfile = document.getElementById("back-profile");
 // Открытие раздела "Внешний вид"
 if (appearanceButton && settingsMain && appearancePage) {
   appearanceButton.addEventListener("click", () => {
@@ -93,7 +95,17 @@ if (backSettings && settingsMain && appearancePage) {
     settingsMain.hidden = false;
   });
 }
+// Открытие профиля
+profileButton.addEventListener("click", () => {
+  settingsMain.hidden = true;
+  profilePage.hidden = false;
+});
 
+// Возврат из профиля
+backProfile.addEventListener("click", () => {
+  profilePage.hidden = true;
+  settingsMain.hidden = false;
+});
 // Открытие настроек
 menuButton.addEventListener("click", () => {
   settingsWindow.hidden = false;
@@ -104,6 +116,7 @@ closeSettings.addEventListener("click", () => {
   settingsWindow.hidden = true;
   settingsMain.hidden = false;
   appearancePage.hidden = true;
+  profilePage.hidden = true;
 });
 
 // Закрытие при нажатии на затемнённую область
