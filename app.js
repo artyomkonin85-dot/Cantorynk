@@ -5,6 +5,7 @@ window.onerror = function(message, source, line, column, error) {
     "\nСтрока: " + line
   );
 };
+alert("JavaScript запустился!");
 import {
   initializeApp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
