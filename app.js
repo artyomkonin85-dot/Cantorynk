@@ -1,4 +1,27 @@
 
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB6mu7NQP031OX4N2yGMiACzkuNkZz1VE0",
+  authDomain: "contorynk-d3e11.firebaseapp.com",
+  projectId: "contorynk-d3e11",
+  storageBucket: "contorynk-d3e11.firebasestorage.app",
+  messagingSenderId: "832937661259",
+  appId: "1:832937661259:web:e90e31d28a4f6c6a6b4ece"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
+
 const chat = document.getElementById("chat");
 const input = document.getElementById("message");
 const send = document.getElementById("send");
