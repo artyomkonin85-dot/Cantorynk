@@ -5,7 +5,6 @@ window.onerror = function(message, source, line, column, error) {
     "\nСтрока: " + line
   );
 };
-alert("JavaScript запустился!");
 import {
   initializeApp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
@@ -226,7 +225,6 @@ emailRegister.addEventListener("click", async () => {
 // Google
 googleLogin.addEventListener("click", async () => {
   authError.textContent = "";
-alert("Кнопка гостевого входа нажата!");
   try {
     await signInWithPopup(auth, googleProvider);
   } catch (error) {
@@ -235,85 +233,86 @@ alert("Кнопка гостевого входа нажата!");
 });
 
 // Гостевой вход
-guestLogin.addEventListener("click", async () => {
-  authError.textContent = "";
+window.onerror = function(message, source, line, column, error) {
+  alert(
+    "Ошибка JavaScript:\n" +
+    message +
+    "\nСтрока: " + line
+  );
+}
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signInAnonymously,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyB6mu7NQP031OX4N2yGMiACzkuNkZz1VE0",
+  authDomain: "contorynk-d3e11.firebaseapp.com",
+  projectId: "contorynk-d3e11",
+  storageBucket: "contorynk-d3e11.firebasestorage.app",
+  messagingSenderId: "832937661259",
+  appId: "1:832937661259:web:e90e31d28a4f6c6a6b4ece"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
 
-  try {
-    await signInAnonymously(auth);
-  } catch (error) {
-    authError.textContent = "Ошибка гостевого входа: " + error.message;
-  }
+const chat = document.getElementById("chat");
+const input = document.getElementById("message");
+const send = document.getElementById("send");
+
+function addMessage(text, type) {
+  const message = document.createElement("div");
+
+  message.textContent = text;
+  message.style.padding = "14px";
+  message.style.margin = "12px 0";
+  message.style.borderRadius = "14px";
+  message.style.background =
+    type === "user" ? "var(--accent-color)" : "#293548";
+  message.style.maxWidth = "85%";
+  message.style.marginLeft =
+    type === "user" ? "auto" : "0";
+
+  chat.appendChild(message);
+}
+
+send.addEventListener("click", () => {
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  document.querySelector(".welcome")?.remove();
+
+  addMessage(text, "user");
+  input.value = "";
 });
 
-// Проверка авторизации
-onAuthStateChanged(auth, (user) => {
-  authScreen.hidden = !!user;
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") send.click();
 });
 
-const authScreen = document.getElementById("auth-screen");
-const authEmail = document.getElementById("auth-email");
-const authPassword = document.getElementById("auth-password");
-const authError = document.getElementById("auth-error");
+// Окно настроек
+const menuButton = document.getElementById("menu");
+const settingsWindow = document.getElementById("settings");
+const closeSettings = document.getElementById("close-settings");
+console.log("Кнопка закрытия:", closeSettings);         
+console.log("Окно настроек:", settingsWindow);
+console.log("Кнопка меню:", menuButton);
 
-const emailLogin = document.getElementById("email-login");
-const emailRegister = document.getElementById("email-register");
-const googleLogin = document.getElementById("google-login");
-const guestLogin = document.getElementById("guest-login");
+// Страницы настроек
+const settingsMain = document.getElementById("settings-main");
+const appearancePage = document.getElementById("appearance-page");
+const appearanceButton = document.getElementById("appearance-button");
 
-// Вход по почте
-emailLogin.addEventListener("click", async () => {
-  authError.textContent = "";
 
-  try {
-    await signInWithEmailAndPassword(
-      auth,
-      authEmail.value.trim(),
-      authPassword.value
-    );
-  } catch (error) {
-    authError.textContent = "Ошибка входа: " + error.message;
-  }
-});
 
-// Регистрация
-emailRegister.addEventListener("click", async () => {
-  authError.textContent = "";
 
-  try {
-    await createUserWithEmailAndPassword(
-      auth,
-      authEmail.value.trim(),
-      authPassword.value
-    );
-  } catch (error) {
-    authError.textContent = "Ошибка регистрации: " + error.message;
-  }
-});
-
-// Вход через Google
-googleLogin.addEventListener("click", async () => {
-  authError.textContent = "";
-
-  try {
-    await signInWithPopup(auth, googleProvider);
-  } catch (error) {
-    authError.textContent = "Ошибка Google: " + error.message;
-  }
-});
-
-// Гостевой вход
-guestLogin.addEventListener("click", async () => {
-  authError.textContent = "";
-
-  try {
-    await signInAnonymously(auth);
-  } catch (error) {
-    authError.textContent = "Ошибка гостевого входа: " + error.message;
-  }
-});
-
-// Проверка авторизации
-onAuthStateChanged(auth, (user) => {
-  authScreen.hidden = !!user;
-});
 
