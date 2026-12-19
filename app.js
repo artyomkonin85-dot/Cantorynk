@@ -177,7 +177,15 @@ const emailLogin = document.getElementById("email-login");
 const emailRegister = document.getElementById("email-register");
 const googleLogin = document.getElementById("google-login");
 const guestLogin = document.getElementById("guest-login");
+const logoutButton = document.getElementById("logout-button");
 
+logoutButton.addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    alert("Ошибка выхода: " + error.message);
+  }
+});
 // Проверка элементов профиля
 if (profileButton && profilePage && backProfile) {
 
