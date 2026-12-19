@@ -106,20 +106,50 @@
     </div>
     
 
+
 <div id="profile-page" hidden>
 
   <button id="back-profile">← Назад</button>
 
-  <h3>Мой профиль</h3>
+  <div class="profile-avatar-container">
 
-  <div class="profile-avatar">
-    <img
-      id="profile-avatar-image"
-      hidden
-      alt="Аватар пользователя"
-    >
-    <span id="profile-avatar-placeholder">👤</span>
+    <button id="avatar-select" class="profile-avatar">
+      <img
+        id="profile-avatar-image"
+        hidden
+        alt="Аватар"
+      >
+      <span id="profile-avatar-placeholder">👤</span>
+      <span class="avatar-camera">📷</span>
+    </button>
+
+    <p>Нажми, чтобы изменить фотографию</p>
+
   </div>
+
+  <input
+    id="avatar-file"
+    type="file"
+    accept="image/png,image/jpeg,image/webp,image/gif"
+    hidden
+  >
+
+  <div class="profile-user-info">
+    <h2 id="profile-name">Пользователь</h2>
+    <p id="profile-email">Гостевой аккаунт</p>
+  </div>
+
+  <div class="profile-info">
+    <p>Тип аккаунта</p>
+    <p id="profile-type">Гость</p>
+  </div>
+
+  <button id="logout-button">
+    Выйти из аккаунта
+  </button>
+
+</div>
+
 
   <button id="avatar-select">
     Изменить аватар
