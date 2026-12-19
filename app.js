@@ -90,10 +90,11 @@ menuButton.addEventListener("click", () => {
   settingsWindow.hidden = false;
 });
 
-// Проверка кнопки закрытия
+// Закрытие настроек
 closeSettings.addEventListener("click", () => {
-  alert("Кнопка нажата!");
   settingsWindow.hidden = true;
+  settingsMain.hidden = false;
+  appearancePage.hidden = true;
 });
 
 // Закрытие при нажатии на затемнённую область
