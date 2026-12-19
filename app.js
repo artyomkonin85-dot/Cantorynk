@@ -1,11 +1,13 @@
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
 import {
   getAuth,
-  GoogleAuthProvider
+  GoogleAuthProvider,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signInAnonymously,
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
 const firebaseConfig = {
   apiKey: "AIzaSyB6mu7NQP031OX4N2yGMiACzkuNkZz1VE0",
   authDomain: "contorynk-d3e11.firebaseapp.com",
