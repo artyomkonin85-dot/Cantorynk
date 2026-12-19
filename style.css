@@ -229,3 +229,87 @@ body[data-theme="light"] .settings-panel button {
   color: #111827;
   border-color: #9ca3af;
 }
+
+/* Экран авторизации */
+
+.auth-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: #111827;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.auth-box {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+
+.auth-logo {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  background: var(--accent-color);
+  border-radius: 20px;
+  font-size: 38px;
+}
+
+.auth-box h1 {
+  margin: 5px 0 0;
+  font-size: 30px;
+}
+
+.auth-box p {
+  color: #aab6c8;
+  margin: 0 0 12px;
+}
+
+.auth-box input {
+  width: 100%;
+  min-height: 48px;
+  flex: none;
+}
+
+.auth-box button {
+  width: 100%;
+  min-height: 48px;
+  cursor: pointer;
+}
+
+#email-login {
+  background: var(--accent-color);
+}
+
+#email-register {
+  background: #293548;
+}
+
+#google-login {
+  background: #ffffff;
+  color: #111827;
+}
+
+#guest-login {
+  background: #293548;
+}
+
+.auth-divider {
+  color: #9ca3af;
+  margin: 4px 0;
+}
+
+#auth-error {
+  color: #ef4444;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
