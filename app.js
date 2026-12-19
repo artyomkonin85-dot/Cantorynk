@@ -234,10 +234,15 @@ emailRegister.addEventListener("click", async () => {
 // Google
 googleLogin.addEventListener("click", async () => {
   authError.textContent = "";
+
   try {
     await signInWithPopup(auth, googleProvider);
   } catch (error) {
-    authError.textContent = "Ошибка Google: " + error.message;
+    authError.textContent =
+      "Код: " + error.code +
+      " | Сообщение: " + error.message;
+
+    console.error("Google Auth Error:", error);
   }
 });
 
