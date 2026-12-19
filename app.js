@@ -225,7 +225,7 @@ emailRegister.addEventListener("click", async () => {
 // Google
 googleLogin.addEventListener("click", async () => {
   authError.textContent = "";
-
+alert("Кнопка гостевого входа нажата!");
   try {
     await signInWithPopup(auth, googleProvider);
   } catch (error) {
