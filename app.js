@@ -39,6 +39,24 @@ const menuButton = document.getElementById("menu");
 const settingsWindow = document.getElementById("settings");
 const closeSettings = document.getElementById("close-settings");
 
+// Страницы настроек
+const settingsMain = document.getElementById("settings-main");
+const appearancePage = document.getElementById("appearance-page");
+const appearanceButton = document.getElementById("appearance-button");
+const backSettings = document.getElementById("back-settings");
+
+// Открытие раздела "Внешний вид"
+appearanceButton.addEventListener("click", () => {
+  settingsMain.hidden = true;
+  appearancePage.hidden = false;
+});
+
+// Возврат к главному меню настроек
+backSettings.addEventListener("click", () => {
+  appearancePage.hidden = true;
+  settingsMain.hidden = false;
+});
+
 // Открытие настроек
 menuButton.addEventListener("click", () => {
   settingsWindow.hidden = false;
