@@ -8,6 +8,7 @@ window.onerror = function(message, source, line, column, error) {
 import {
   initializeApp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 import {
   getAuth,
   signOut,
