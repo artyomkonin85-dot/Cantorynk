@@ -324,21 +324,25 @@ body[data-theme="light"] .settings-panel button {
 }
 
 .profile-avatar {
+.settings-panel button.profile-avatar {
   position: relative;
   width: 120px;
   height: 120px;
-  border-radius: 50%;
+  min-width: 120px;
+  min-height: 120px;
+
+  padding: 0;
   border: 3px solid var(--accent-color);
+  border-radius: 18px;
+
   background: #293548;
   overflow: hidden;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
+
+  display: block;
+  flex: none;
 }
 
-.profile-avatar img {
+.settings-panel button.profile-avatar img {
   position: absolute;
   top: 0;
   left: 0;
@@ -349,7 +353,8 @@ body[data-theme="light"] .settings-panel button {
   object-fit: cover;
   object-position: center;
 
-  border-radius: 50%;
+  transform: scale(1.25);
+  border-radius: 0;
   display: block;
 }
 #profile-avatar-placeholder {
