@@ -43,6 +43,12 @@ const supabase = createClient(
     }
   }
 );
+console.log("SUPABASE URL:", SUPABASE_URL);
+
+console.log(
+  "STORAGE URL:",
+  `${SUPABASE_URL}/storage/v1/bucket`
+);
 console.log("Supabase подключён:", !!supabase);
 alert("Firebase запущен!");
 const googleProvider = new GoogleAuthProvider();
