@@ -257,14 +257,43 @@ guestLogin.addEventListener("click", async () => {
   }
 });
 
-// Проверка авторизации
+
+// Проверка авторизации и обновление профиля
+const profileEmail = document.getElementById("profile-email");
+const profileName = document.getElementById("profile-name");
+const profileType = document.getElementById("profile-type");
+
 onAuthStateChanged(auth, (user) => {
   if (user) {
     authScreen.hidden = true;
+
+    // Электронная почта
+    profileEmail.textContent =
+      user.email || "Электронная почта не добавлена";
+
+    // Имя пользователя
+    profileName.textContent =
+      user.displayName ||
+      (user.email ? user.email.split("@")[0] : "Гость");
+
+    // Тип аккаунта
+    if (user.isAnonymous) {
+      profileType.textContent = "Гостевой аккаунт";
+    } else if (
+      user.providerData.some(provider =>
+        provider.providerId === "google.com"
+      )
+    ) {
+      profileType.textContent = "Google";
+    } else {
+      profileType.textContent = "Аккаунт с почтой";
+    }
+
   } else {
     authScreen.hidden = false;
   }
 });
+
 
 
 // Выбор и предпросмотр аватара
