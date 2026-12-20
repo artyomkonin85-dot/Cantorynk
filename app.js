@@ -30,7 +30,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 // Подключение Supabase
-const SUPABASE_URL = "https://hoaufitvfejikwxoknhl.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://hoaufitvfejikwxoknhl.supabase.co";
 const SUPABASE_KEY = "sb_publishable_AjqgUK6vaIzWWYi6NnckaA_7jdLUd1P";
 
 const supabase = createClient(
