@@ -467,3 +467,7 @@ footer #send {
   background: var(--send-color, var(--accent-color)) !important;
   color: white !important;
 }
+/* Убираем значок фотоаппарата с аватара */
+.avatar-camera {
+  display: none !important;
+}
