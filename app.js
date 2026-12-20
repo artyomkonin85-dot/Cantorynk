@@ -28,6 +28,7 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+alert("Firebase запущен!");
 const googleProvider = new GoogleAuthProvider();
 
 const chat = document.getElementById("chat");
@@ -265,6 +266,7 @@ const profileName = document.getElementById("profile-name");
 const profileType = document.getElementById("profile-type");
 
 onAuthStateChanged(auth, (user) => {
+  alert("Проверка авторизации запущена!");
   if (user) {
     authScreen.hidden = true;
 
