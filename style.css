@@ -323,7 +323,6 @@ body[data-theme="light"] .settings-panel button {
   margin: 30px 0 20px;
 }
 
-.profile-avatar {
 .settings-panel button.profile-avatar {
   position: relative;
   width: 120px;
