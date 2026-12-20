@@ -43,6 +43,7 @@ const supabase = createClient(
     }
   }
 );
+console.log("Supabase подключён:", !!supabase);
 alert("Firebase запущен!");
 const googleProvider = new GoogleAuthProvider();
 
