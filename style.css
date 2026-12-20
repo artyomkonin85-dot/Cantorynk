@@ -463,3 +463,7 @@ footer #send {
   border: none;
   transition: background-color 0.2s ease;
 }
+footer #send {
+  background: var(--send-color, var(--accent-color)) !important;
+  color: white !important;
+}
