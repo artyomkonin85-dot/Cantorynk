@@ -421,3 +421,38 @@ body[data-theme="light"] .settings-panel button {
   font-size: 15px;
   cursor: pointer;
 }
+/* Новый логотип Cantorynk */
+
+.logo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Логотип в шапке */
+.logo {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Логотип на экране авторизации */
+.auth-logo {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 20px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Большой логотип на приветственном экране */
+.big-logo {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
