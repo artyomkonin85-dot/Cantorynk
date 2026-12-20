@@ -90,3 +90,84 @@ input {
   padding: 14px;
   font-size: 16px;
 }
+[hidden] {
+  display: none !important;
+}
+
+/* Контейнер аватара */
+.profile-avatar-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 30px 0 20px;
+}
+
+/* Круг аватара */
+#avatar-select {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  min-width: 120px;
+  min-height: 120px;
+
+  padding: 0;
+  margin: 0;
+
+  border: 3px solid var(--accent-color);
+  border-radius: 50%;
+
+  background: #293548;
+  overflow: hidden;
+
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Фотография */
+#profile-avatar-image {
+  position: absolute;
+  inset: 0;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  border-radius: 50%;
+  display: block;
+}
+
+/* Заглушка */
+#profile-avatar-placeholder {
+  font-size: 48px;
+}
+
+/* Значок камеры */
+.avatar-camera {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: 50%;
+  background: var(--accent-color);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 16px;
+  border: 3px solid #111827;
+}
+
+.profile-avatar-container p {
+  font-size: 13px;
+  opacity: 0.65;
+  margin-top: 12px;
+}
