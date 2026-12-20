@@ -148,6 +148,11 @@ document.querySelectorAll("[data-color]").forEach(button => {
       color
     );
 
+    document.documentElement.style.setProperty(
+      "--send-color",
+      color
+    );
+
     localStorage.setItem("cantorynk-color", color);
   });
 });
