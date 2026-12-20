@@ -322,7 +322,7 @@ onAuthStateChanged(auth, (user) => {
 
 
 
-// Выбор и предпросмотр аватара
+// Выбор, загрузка и сохранение аватара
 
 const avatarSelect = document.getElementById("avatar-select");
 const avatarFile = document.getElementById("avatar-file");
@@ -333,10 +333,17 @@ avatarSelect.addEventListener("click", () => {
   avatarFile.click();
 });
 
-avatarFile.addEventListener("change", () => {
+avatarFile.addEventListener("change", async () => {
   const file = avatarFile.files[0];
 
   if (!file) return;
+
+  const user = auth.currentUser;
+
+  if (!user) {
+    alert("Сначала войди в аккаунт.");
+    return;
+  }
 
   const allowedTypes = [
     "image/png",
@@ -346,7 +353,7 @@ avatarFile.addEventListener("change", () => {
   ];
 
   if (!allowedTypes.includes(file.type)) {
-    alert("Поддерживаются только PNG, JPG, WEBP и GIF.");
+    alert("Поддерживаются PNG, JPG, WEBP и GIF.");
     avatarFile.value = "";
     return;
   }
@@ -357,13 +364,35 @@ avatarFile.addEventListener("change", () => {
     return;
   }
 
-  const imageURL = URL.createObjectURL(file);
+  try {
+    const filePath = `${user.uid}/avatar`;
 
-  avatarImage.src = imageURL;
-  avatarImage.hidden = false;
-  avatarPlaceholder.hidden = true;
+    const { error: uploadError } = await supabase.storage
+      .from("avatars")
+      .upload(filePath, file, {
+        upsert: true,
+        contentType: file.type
+      });
+
+    if (uploadError) throw uploadError;
+
+    const { data } = supabase.storage
+      .from("avatars")
+      .getPublicUrl(filePath);
+
+    avatarImage.src = data.publicUrl;
+    avatarImage.hidden = false;
+    avatarPlaceholder.hidden = true;
+
+    alert("Аватар сохранён в облаке!");
+
+  } catch (error) {
+    console.error("Ошибка загрузки аватара:", error);
+    alert("Не удалось сохранить аватар: " + error.message);
+  }
+
+  avatarFile.value = "";
 });
-
 
 
 
