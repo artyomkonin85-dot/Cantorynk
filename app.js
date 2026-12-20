@@ -259,6 +259,7 @@ guestLogin.addEventListener("click", async () => {
 
 
 // Проверка авторизации и обновление профиля
+
 const profileEmail = document.getElementById("profile-email");
 const profileName = document.getElementById("profile-name");
 const profileType = document.getElementById("profile-type");
@@ -267,16 +268,18 @@ onAuthStateChanged(auth, (user) => {
   if (user) {
     authScreen.hidden = true;
 
-    // Электронная почта
+    console.log("UID:", user.uid);
+    console.log("Email:", user.email);
+    console.log("Anonymous:", user.isAnonymous);
+    console.log("Providers:", user.providerData);
+
     profileEmail.textContent =
       user.email || "Электронная почта не добавлена";
 
-    // Имя пользователя
     profileName.textContent =
       user.displayName ||
       (user.email ? user.email.split("@")[0] : "Гость");
 
-    // Тип аккаунта
     if (user.isAnonymous) {
       profileType.textContent = "Гостевой аккаунт";
     } else if (
