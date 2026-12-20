@@ -456,3 +456,9 @@ body[data-theme="light"] .settings-panel button {
   align-items: center;
   justify-content: center;
 }
+/* Цвет кнопки отправки сообщения */
+#send {
+  background: var(--accent-color);
+  color: white;
+  transition: background 0.2s ease;
+}
