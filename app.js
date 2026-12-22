@@ -282,7 +282,16 @@ onAuthStateChanged(auth, (user) => {
   alert("Проверка авторизации запущена!");
   if (user) {
     authScreen.hidden = true;
+  const filePath = `${user.uid}/avatar`;
 
+  const { data } = supabase.storage
+    .from("avatars")
+    .getPublicUrl(filePath);
+
+  avatarImage.src = data.publicUrl + "?t=" + Date.now();
+
+  avatarImage.hidden = false;
+  avatarPlaceholder.hidden = true;
     console.log("UID:", user.uid);
     console.log("Email:", user.email);
     console.log("Anonymous:", user.isAnonymous);
@@ -386,7 +395,7 @@ avatarFile.addEventListener("change", async () => {
       .from("avatars")
       .getPublicUrl(filePath);
 
-    avatarImage.src = data.publicUrl;
+    avatarImage.src = data.publicUrl + "?t=" + Date.now();
     avatarImage.hidden = false;
     avatarPlaceholder.hidden = true;
 
