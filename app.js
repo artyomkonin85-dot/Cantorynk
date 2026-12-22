@@ -214,20 +214,6 @@ logoutButton.addEventListener("click", async () => {
     alert("Ошибка выхода: " + error.message);
   }
 });
-// Проверка элементов профиля
-if (profileButton && profilePage && backProfile) {
-
-  profileButton.addEventListener("click", () => {
-    settingsMain.hidden = true;
-    profilePage.hidden = false;
-  });
-
-  backProfile.addEventListener("click", () => {
-    profilePage.hidden = true;
-    settingsMain.hidden = false;
-  });
-
-}
 
 // Вход по почте
 emailLogin.addEventListener("click", async () => {
@@ -380,7 +366,21 @@ avatarFile.addEventListener("change", async () => {
         contentType: file.type
       });
 
-    if (uploadError) throw uploadError;
+    if (uploadError) {
+  console.error("Supabase upload error:", {
+    message: uploadError.message,
+    statusCode: uploadError.statusCode,
+    error: uploadError.error
+  });
+
+  alert(
+    "Ошибка Supabase:\n" +
+    uploadError.message +
+    "\nКод: " + uploadError.statusCode
+  );
+
+  return;
+    }
 
     const { data } = supabase.storage
       .from("avatars")
