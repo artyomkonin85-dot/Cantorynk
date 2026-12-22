@@ -471,3 +471,35 @@ footer #send {
 .avatar-camera {
   display: none !important;
 }
+.profile-name-button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.profile-name-button:active {
+  background: #293548;
+}
+
+#profile-name-input {
+  width: 100%;
+  max-width: 240px;
+  padding: 10px;
+  margin: 6px auto;
+  background: #293548;
+  color: white;
+  border: 1px solid var(--accent-color, #536dfe);
+  border-radius: 8px;
+  font-size: 18px;
+  text-align: center;
+  outline: none;
+}
+
+.profile-user-info {
+  text-align: center;
+}
