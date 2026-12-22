@@ -288,8 +288,10 @@ profileName.addEventListener("click", () => {
   profileName.hidden = true;
   profileNameInput.hidden = false;
 
-  profileNameInput.focus();
-  profileNameInput.select();
+  requestAnimationFrame(() => {
+    profileNameInput.focus();
+    profileNameInput.select();
+  });
 });
 
 // Сохранение ника
