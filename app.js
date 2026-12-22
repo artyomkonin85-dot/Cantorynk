@@ -284,14 +284,26 @@ onAuthStateChanged(auth, (user) => {
     authScreen.hidden = true;
   const filePath = `${user.uid}/avatar`;
 
-  const { data } = supabase.storage
-    .from("avatars")
-    .getPublicUrl(filePath);
+const { data } = supabase.storage
+  .from("avatars")
+  .getPublicUrl(filePath);
 
-  avatarImage.src = data.publicUrl + "?t=" + Date.now();
-
+avatarImage.onload = () => {
+  console.log("Аватар успешно загружен!");
   avatarImage.hidden = false;
   avatarPlaceholder.hidden = true;
+};
+
+avatarImage.onerror = () => {
+  console.error("Не удалось получить аватар:", data.publicUrl);
+
+  avatarImage.hidden = true;
+  avatarPlaceholder.hidden = false;
+
+  alert("Файл найден, но браузер не смог загрузить изображение.");
+};
+
+avatarImage.src = data.publicUrl + "?t=" + Date.now();
     console.log("UID:", user.uid);
     console.log("Email:", user.email);
     console.log("Anonymous:", user.isAnonymous);
