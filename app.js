@@ -16,7 +16,9 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signInWithPopup,
-  signInAnonymously,
+    signInAnonymously,
+  onAuthStateChanged,
+  updateProfile
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 const firebaseConfig = {
@@ -277,7 +279,66 @@ guestLogin.addEventListener("click", async () => {
 const profileEmail = document.getElementById("profile-email");
 const profileName = document.getElementById("profile-name");
 const profileType = document.getElementById("profile-type");
+const profileNameInput = document.getElementById("profile-name-input");
 
+// Открытие редактирования ника
+profileName.addEventListener("click", () => {
+  profileNameInput.value = profileName.textContent;
+
+  profileName.hidden = true;
+  profileNameInput.hidden = false;
+
+  profileNameInput.focus();
+  profileNameInput.select();
+});
+
+// Сохранение ника
+async function saveNickname() {
+  const nickname = profileNameInput.value.trim();
+  const user = auth.currentUser;
+
+  if (!user) {
+    alert("Сначала войди в аккаунт.");
+    return;
+  }
+
+  if (nickname.length < 2 || nickname.length > 24) {
+    alert("Никнейм должен содержать от 2 до 24 символов.");
+    profileNameInput.focus();
+    return;
+  }
+
+  try {
+    await updateProfile(user, {
+      displayName: nickname
+    });
+
+    profileName.textContent = nickname;
+
+    profileNameInput.hidden = true;
+    profileName.hidden = false;
+
+    alert("Никнейм сохранён!");
+
+  } catch (error) {
+    console.error("Ошибка сохранения ника:", error);
+    alert("Не удалось сохранить никнейм: " + error.message);
+  }
+}
+
+// Enter сохраняет ник
+profileNameInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    saveNickname();
+  }
+
+  // Escape отменяет редактирование
+  if (event.key === "Escape") {
+    profileNameInput.hidden = true;
+    profileName.hidden = false;
+  }
+});
 onAuthStateChanged(auth, (user) => {
   alert("Проверка авторизации запущена!");
   if (user) {
