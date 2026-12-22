@@ -283,17 +283,15 @@ const profileNameInput = document.getElementById("profile-name-input");
 
 // Открытие редактирования ника
 profileName.addEventListener("click", () => {
+  alert("Нажатие на ник работает!");
+
   profileNameInput.value = profileName.textContent;
 
-  profileName.hidden = true;
-  profileNameInput.hidden = false;
+  profileName.style.display = "none";
+  profileNameInput.style.display = "block";
 
-  requestAnimationFrame(() => {
-    profileNameInput.focus();
-    profileNameInput.select();
-  });
+  profileNameInput.focus();
 });
-
 // Сохранение ника
 async function saveNickname() {
   const nickname = profileNameInput.value.trim();
