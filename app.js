@@ -295,7 +295,10 @@ profileName.addEventListener("click", () => {
 
   profileNameInput.focus();
 });
+
 // Сохранение ника
+async function saveNickname() {
+
 async function saveNickname() {
   const nickname = profileNameInput.value.trim();
   const user = auth.currentUser;
@@ -318,8 +321,8 @@ async function saveNickname() {
 
     profileName.textContent = nickname;
 
-    profileNameInput.hidden = true;
-    profileName.hidden = false;
+    profileNameInput.style.display = "none";
+    profileName.style.display = "inline-block";
 
     alert("Никнейм сохранён!");
 
@@ -331,9 +334,9 @@ async function saveNickname() {
 
 // Enter сохраняет ник
 profileNameInput.addEventListener("keydown", (event) => {
-  if (event.key === "Enter") {
-    event.preventDefault();
-    saveNickname();
+  if (event.key === "Escape") {
+  profileNameInput.style.display = "none";
+  profileName.style.display = "inline-block";
   }
 
   // Escape отменяет редактирование
