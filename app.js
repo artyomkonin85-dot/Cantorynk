@@ -16,10 +16,9 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signInWithPopup,
-    signInAnonymously,
+  signInAnonymously,
   onAuthStateChanged,
   updateProfile
-  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 const firebaseConfig = {
   apiKey: "AIzaSyB6mu7NQP031OX4N2yGMiACzkuNkZz1VE0",
@@ -279,6 +278,10 @@ guestLogin.addEventListener("click", async () => {
 const profileEmail = document.getElementById("profile-email");
 const profileName = document.getElementById("profile-name");
 const profileType = document.getElementById("profile-type");
+const avatarSelect = document.getElementById("avatar-select");
+const avatarFile = document.getElementById("avatar-file");
+const avatarImage = document.getElementById("profile-avatar-image");
+const avatarPlaceholder = document.getElementById("profile-avatar-placeholder");
 const profileNameInput = document.getElementById("profile-name-input");
 
 // Открытие редактирования ника
@@ -397,11 +400,6 @@ avatarImage.src = data.publicUrl + "?t=" + Date.now();
 
 
 // Выбор, загрузка и сохранение аватара
-
-const avatarSelect = document.getElementById("avatar-select");
-const avatarFile = document.getElementById("avatar-file");
-const avatarImage = document.getElementById("profile-avatar-image");
-const avatarPlaceholder = document.getElementById("profile-avatar-placeholder");
 
 avatarSelect.addEventListener("click", () => {
   avatarFile.click();
