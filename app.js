@@ -296,8 +296,6 @@ profileName.addEventListener("click", () => {
 
 // Сохранение ника
 async function saveNickname() {
-
-async function saveNickname() {
   const nickname = profileNameInput.value.trim();
   const user = auth.currentUser;
 
