@@ -328,18 +328,19 @@ profileName.hidden = false;
 }
 
 // Enter сохраняет ник
+
 profileNameInput.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-  profileNameInput.hidden = true;
-  profileName.hidden = false;
+  if (event.key === "Enter") {
+    event.preventDefault();
+    saveNickname();
   }
 
-  // Escape отменяет редактирование
   if (event.key === "Escape") {
     profileNameInput.hidden = true;
     profileName.hidden = false;
   }
 });
+
 onAuthStateChanged(auth, (user) => {
   alert("Проверка авторизации запущена!");
   if (user) {
@@ -375,9 +376,12 @@ avatarImage.src = data.publicUrl + "?t=" + Date.now();
       user.email || "Электронная почта не добавлена";
 
     profileName.textContent =
-      user.displayName ||
-      (user.email ? user.email.split("@")[0] : "Гость");
+  user.displayName ||
+  (user.email ? user.email.split("@")[0] : "Гость");
 
+profileName.hidden = false;
+profileNameInput.hidden = true;
+    
     if (user.isAnonymous) {
       profileType.textContent = "Гостевой аккаунт";
     } else if (
