@@ -286,12 +286,10 @@ const profileNameInput = document.getElementById("profile-name-input");
 
 // Открытие редактирования ника
 profileName.addEventListener("click", () => {
-  alert("Нажатие на ник работает!");
+  profileNameInput.value = profileName.textContent.trim();
 
-  profileNameInput.value = profileName.textContent;
-
-  profileName.style.display = "none";
-  profileNameInput.style.display = "block";
+  profileName.hidden = true;
+  profileNameInput.hidden = false;
 
   profileNameInput.focus();
 });
@@ -321,9 +319,8 @@ async function saveNickname() {
 
     profileName.textContent = nickname;
 
-    profileNameInput.style.display = "none";
-    profileName.style.display = "inline-block";
-
+    profileNameInput.hidden = true;
+profileName.hidden = false;
     alert("Никнейм сохранён!");
 
   } catch (error) {
@@ -335,8 +332,8 @@ async function saveNickname() {
 // Enter сохраняет ник
 profileNameInput.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
-  profileNameInput.style.display = "none";
-  profileName.style.display = "inline-block";
+  profileNameInput.hidden = true;
+  profileName.hidden = false;
   }
 
   // Escape отменяет редактирование
